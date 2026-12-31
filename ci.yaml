@@ -1,0 +1,24 @@
+
+name: Static Website CI
+
+on: push
+
+jobs:
+  check-website:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get Website Code
+        uses: actions/checkout@v4
+
+      - name: Check HTML File
+        run: test -f index.html
+
+      - name: Check CSS File
+        run: test -f style.css
+
+      - name: Check JavaScript File
+        run: test -f script.js
+
+      - name: Success Message
+        run: echo "Static Website Checked Successfully!"
